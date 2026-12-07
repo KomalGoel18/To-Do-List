@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasks — To-Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <nav class="sidebar" aria-label="Lists">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <span class="brand-name">Tasks</span>
+      </div>
+
+      <section class="nav-group">
+        <p class="nav-label">Views</p>
+        <ul id="viewList" class="nav-list"></ul>
+      </section>
+
+      <section class="nav-group">
+        <p class="nav-label">Categories</p>
+        <ul id="categoryList" class="nav-list"></ul>
+        <form id="categoryForm" class="category-form" hidden>
+          <input id="categoryInput" type="text" maxlength="24" placeholder="Category name" aria-label="New category name">
+        </form>
+        <button id="newCategoryBtn" type="button" class="nav-item nav-item--muted">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          New category
+        </button>
+      </section>
+    </nav>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="main-header">
+        <div>
+          <h1 id="viewTitle">All tasks</h1>
+          <p id="summary" class="summary">0 open · 0 completed</p>
+        </div>
+        <div class="header-actions">
+          <select id="sortSelect" class="control" aria-label="Sort by">
+            <option value="due">Sort: Due date</option>
+            <option value="priority">Sort: Priority</option>
+            <option value="newest">Sort: Newest</option>
+          </select>
+          <button id="clearCompletedBtn" type="button" class="control control--danger">Clear completed</button>
+        </div>
+      </header>
+
+      <form id="taskForm" class="task-form" autocomplete="off">
+        <svg class="task-form-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <input id="taskInput" type="text" placeholder="Add a task…" aria-label="New task" maxlength="200">
+        <select id="taskCategory" class="control control--sm" aria-label="Category"></select>
+        <select id="taskPriority" class="control control--sm" aria-label="Priority">
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+          <option value="low">Low</option>
+        </select>
+        <input id="taskDue" type="date" class="control control--sm" aria-label="Due date">
+        <button type="submit" class="btn-primary">Add</button>
+      </form>
+      <p id="formError" class="form-error" role="alert"></p>
+
+      <div class="task-table" role="table" aria-label="Tasks">
+        <div class="task-row task-row--head" role="row">
+          <span role="columnheader"><span class="sr-only">Done</span></span>
+          <span role="columnheader">Task</span>
+          <span role="columnheader">Category</span>
+          <span role="columnheader">Priority</span>
+          <span role="columnheader">Due</span>
+          <span role="columnheader"><span class="sr-only">Actions</span></span>
+        </div>
+        <ul id="taskList" class="task-list"></ul>
+        <div id="emptyState" class="empty-state" hidden>
+          <p class="empty-title">Nothing here yet</p>
+          <p class="empty-text">Add a task above to get started.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
